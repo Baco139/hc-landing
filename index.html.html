@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HC Consulting - Tu área de RR.HH. externa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root{
+      --primary-gold:#fbbf24;
+      --dark-bg:#0a0a0a;
+      --card-bg:#141414;
+      --card-bg-2:#1a1a1a;
+      --text-white:#ffffff;
+      --text-gray:#a3a3a3;
+      --accent-gradient: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      --ring: rgba(251,191,36,.35);
+      --border: rgba(251,191,36,.14);
+      --shadow: 0 18px 50px rgba(0,0,0,.55);
+      --shadow-soft: 0 12px 30px rgba(0,0,0,.35);
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-white);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    html{ scroll-behavior:smooth; }
+
+    /* Background pattern */
+    .bg-pattern{
+      position:fixed; inset:0;
+      z-index:-2;
+      opacity:.035;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 2px, var(--primary-gold) 2px, var(--primary-gold) 3px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, var(--primary-gold) 2px, var(--primary-gold) 3px);
+      background-size: 52px 52px;
+    }
+
+    /* Soft gradient blobs */
+    .bg-blobs{
+      position:fixed; inset:0;
+      z-index:-3;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(251,191,36,.10), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(251,191,36,.07), transparent 40%),
+        radial-gradient(circle at 70% 80%, rgba(245,158,11,.08), transparent 45%);
+      filter: blur(2px);
+    }
+
+    /* Navigation */
+    nav{
+      padding:1rem 5%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(10,10,10,.78);
+      backdrop-filter: blur(10px);
+      position:sticky; top:0;
+      z-index:1000;
+      border-bottom:1px solid rgba(251,191,36,.12);
+    }
+
+    .logo{
+      font-size:1.55rem;
+      font-weight:800;
+      color:var(--primary-gold);
+      letter-spacing:2px;
+      line-height:1.05;
+    }
+
+    .logo span{
+      display:block;
+      font-size:.72rem;
+      font-weight:500;
+      letter-spacing:.8px;
+      color:var(--text-gray);
+      margin-top:.2rem;
+    }
+
+    .nav-cta{
+      padding:.85rem 1.7rem;
+      background:var(--accent-gradient);
+      color:var(--dark-bg);
+      font-weight:800;
+      border:none;
+      cursor:pointer;
+      border-radius:10px;
+      transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      text-decoration:none;
+      font-size:.95rem;
+      box-shadow: 0 10px 26px rgba(251,191,36,.22);
+    }
+    .nav-cta:hover{ transform: translateY(-2px); box-shadow:0 16px 34px rgba(251,191,36,.30); }
+    .nav-cta:focus-visible{ outline:none; box-shadow:0 0 0 4px var(--ring), 0 16px 34px rgba(251,191,36,.30); }
+
+    /* Layout helpers */
+    .section-content{ max-width:1200px; margin:0 auto; }
+    .section-title{
+      font-family:'Playfair Display',serif;
+      font-size: clamp(2rem,4vw,3.2rem);
+      font-weight:900;
+      margin-bottom:1.1rem;
+      color:var(--primary-gold);
+      text-align:center;
+      letter-spacing:.2px;
+    }
+    .section-intro{
+      font-size:1.15rem;
+      color:var(--text-gray);
+      text-align:center;
+      max-width:860px;
+      margin:0 auto 3rem;
+      line-height:1.85;
+    }
+
+    /* Reusable icon badge (mejorado) */
+    .icon-badge{
+      width:46px; height:46px;
+      display:grid; place-items:center;
+      border-radius:14px;
+      background: linear-gradient(180deg, rgba(251,191,36,.16), rgba(251,191,36,.06));
+      border:1px solid rgba(251,191,36,.18);
+      box-shadow: 0 10px 22px rgba(0,0,0,.25);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+      flex: 0 0 46px;
+    }
+    .icon-badge svg{
+      width:22px; height:22px;
+      stroke: var(--primary-gold);
+      stroke-width: 2;
+      fill: none;
+      opacity:.96;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-badge:hover{
+      transform: translateY(-1px);
+      border-color: rgba(251,191,36,.32);
+      box-shadow: 0 14px 28px rgba(0,0,0,.32);
+      background: linear-gradient(180deg, rgba(251,191,36,.20), rgba(251,191,36,.07));
+    }
+
+    /* HERO */
+    .hero{
+      padding: 5.2rem 5% 6.8rem;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:'';
+      position:absolute;
+      top:-50%;
+      right:-20%;
+      width:80%;
+      height:150%;
+      background: radial-gradient(circle, rgba(251,191,36,.10) 0%, transparent 70%);
+      animation: pulse 10s ease-in-out infinite;
+      z-index:0;
+    }
+    @keyframes pulse{
+      0%,100%{ transform:scale(1); opacity:.09; }
+      50%{ transform:scale(1.08); opacity:.14; }
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 3rem;
+      align-items:center;
+      position:relative;
+      z-index:1;
+      max-width:1200px;
+      margin: 0 auto;
+    }
+
+    .hero h1{
+      font-family:'Playfair Display',serif;
+      font-size: clamp(2.4rem, 5.6vw, 4.3rem);
+      font-weight:900;
+      line-height:1.08;
+      margin-bottom:1.2rem;
+      background: linear-gradient(135deg, #ffffff 0%, #fbbf24 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      animation: fadeInUp .75s ease-out;
+    }
+
+    .hero p{
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      color:var(--text-gray);
+      max-width: 760px;
+      margin-bottom:2.2rem;
+      line-height:1.9;
+      animation: fadeInUp .75s ease-out .12s backwards;
+    }
+
+    .cta-primary{
+      display:inline-flex;
+      align-items:center;
+      gap:.65rem;
+      padding:1.15rem 2.2rem;
+      background:var(--accent-gradient);
+      color:var(--dark-bg);
+      font-weight:900;
+      font-size:1.05rem;
+      border:none;
+      cursor:pointer;
+      border-radius:12px;
+      transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      text-decoration:none;
+      box-shadow:0 16px 38px rgba(251,191,36,.23);
+      animation: fadeInUp .75s ease-out .24s backwards;
+    }
+    .cta-primary:hover{ transform: translateY(-3px); box-shadow:0 22px 52px rgba(251,191,36,.32); }
+    .cta-primary:focus-visible{ outline:none; box-shadow:0 0 0 4px var(--ring), 0 22px 52px rgba(251,191,36,.32); }
+    .cta-primary svg{
+      width:18px; height:18px;
+      stroke:#0a0a0a;
+      stroke-width:2.2;
+      fill:none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero-media{
+      position:relative;
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(251,191,36,.16);
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,.02);
+      min-height: 420px;
+    }
+    .hero-media::after{
+      content:'';
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(10,10,10,.10) 0%, rgba(10,10,10,.70) 100%),
+        radial-gradient(circle at 30% 20%, rgba(251,191,36,.22), transparent 55%);
+      pointer-events:none;
+    }
+    .hero-media img{
+      width:100%; height:100%;
+      object-fit:cover;
+      transform: scale(1.02);
+      filter: contrast(1.02) saturate(1.02);
+    }
+
+    .hero-trust{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 1rem;
+      margin-top: 2.1rem;
+      max-width: 760px;
+    }
+    .trust-pill{
+      background: rgba(255,255,255,.03);
+      border:1px solid rgba(251,191,36,.12);
+      border-radius: 14px;
+      padding: .95rem 1rem;
+      display:flex;
+      gap: .85rem;
+      align-items:flex-start;
+      box-shadow: var(--shadow-soft);
+    }
+    .trust-pill b{ display:block; color:#fff; font-weight:800; line-height:1.2; }
+    .trust-pill span{ display:block; color:var(--text-gray); font-size:.92rem; margin-top:.25rem; line-height:1.35; }
+
+    @keyframes fadeInUp{
+      from{ opacity:0; transform: translateY(26px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* PROBLEM */
+    .problem-section{
+      padding: 6rem 5%;
+      background: linear-gradient(180deg, var(--dark-bg) 0%, var(--card-bg-2) 100%);
+      position:relative;
+    }
+
+    .problem-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .problem-card{
+      background: rgba(20,20,20,.62);
+      border: 1px solid var(--border);
+      padding: 1.8rem;
+      border-radius: 16px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-soft);
+      display:flex;
+      gap: 1rem;
+      align-items:flex-start;
+    }
+    .problem-card:hover{
+      border-color: rgba(251,191,36,.35);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 48px rgba(251,191,36,.10);
+    }
+    .problem-card p{
+      color: var(--text-gray);
+      line-height:1.75;
+      font-size: 1.02rem;
+    }
+
+    /* SERVICES */
+    .services-section{
+      padding: 6rem 5%;
+      background: var(--dark-bg);
+    }
+
+    .service-card{
+      background: linear-gradient(135deg, rgba(26,26,26,.92) 0%, rgba(18,18,18,.92) 100%);
+      border:1px solid rgba(251,191,36,.18);
+      border-radius: 18px;
+      padding: 2.8rem;
+      margin-bottom: 2.2rem;
+      position:relative;
+      overflow:hidden;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .service-card.featured{
+      border: 2px solid rgba(251,191,36,.55);
+      box-shadow: 0 0 0 1px rgba(251,191,36,.08), 0 22px 60px rgba(251,191,36,.10);
+    }
+
+    .service-card::before{
+      content:'';
+      position:absolute;
+      top:-40px; right:-40px;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(251,191,36,.12) 0%, transparent 70%);
+      pointer-events:none;
+    }
+
+    .service-card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 24px 70px rgba(251,191,36,.12);
+      border-color: rgba(251,191,36,.32);
+    }
+
+    .service-header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .service-titlewrap{ max-width: 760px; }
+
+    .service-badge{
+      display:inline-block;
+      background: var(--accent-gradient);
+      color: var(--dark-bg);
+      padding: .42rem 1rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .5px;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3{
+      font-family:'Playfair Display',serif;
+      font-size: 2rem;
+      font-weight:900;
+      margin-bottom:.6rem;
+      color: var(--text-white);
+      line-height:1.15;
+    }
+
+    .service-card h4{
+      font-size: 1.22rem;
+      color: var(--primary-gold);
+      margin: 1.6rem 0 .8rem;
+      font-weight: 900;
+    }
+
+    .service-card p{
+      color: var(--text-gray);
+      margin-bottom: 1.2rem;
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+
+    .service-card ul{ list-style:none; margin: 1.1rem 0; }
+    .service-card li{
+      color: var(--text-gray);
+      padding: .78rem 0;
+      padding-left: 2rem;
+      position:relative;
+      line-height:1.65;
+    }
+    .service-card li::before{
+      content:'';
+      position:absolute;
+      left:0; top: 1.05rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(251,191,36,.9);
+      box-shadow: 0 0 0 4px rgba(251,191,36,.12);
+      transform: translateY(-50%);
+    }
+
+    /* BENEFITS */
+    .benefits-section{
+      padding: 6rem 5%;
+      background: var(--card-bg-2);
+    }
+
+    .benefits-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-top: 3rem;
+    }
+
+    .benefit-card{
+      background: rgba(10,10,10,.55);
+      border:1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.2rem;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .benefit-card:hover{
+      border-color: rgba(251,191,36,.35);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 48px rgba(251,191,36,.12);
+    }
+
+    .benefit-head{
+      display:flex;
+      align-items:center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .benefit-card h3{
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary-gold);
+      margin: 0;
+    }
+
+    .benefit-card p{
+      color: var(--text-gray);
+      line-height:1.8;
+      margin-top:.65rem;
+    }
+
+    /* CTA */
+    .cta-section{
+      padding: 6rem 5%;
+      background: linear-gradient(135deg, rgba(251,191,36,.06) 0%, rgba(245,158,11,.06) 100%);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .cta-section::before{
+      content:'';
+      position:absolute; inset:-120px -120px auto auto;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(251,191,36,.18), transparent 60%);
+      filter: blur(4px);
+      pointer-events:none;
+    }
+    .cta-section h2{
+      font-family:'Playfair Display',serif;
+      font-size: clamp(2rem,4vw,3rem);
+      font-weight: 900;
+      margin-bottom: 1.2rem;
+      color: var(--text-white);
+      position:relative;
+      z-index:1;
+    }
+    .cta-section p{
+      font-size: 1.25rem;
+      color: var(--text-gray);
+      margin-bottom: 2.4rem;
+      font-style: italic;
+      position:relative;
+      z-index:1;
+    }
+
+    /* CONTACT */
+    .contact-section{
+      padding: 4.5rem 5%;
+      background: var(--dark-bg);
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.4rem;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+
+    .contact-card{
+      background: rgba(20,20,20,.82);
+      border:1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      text-align:left;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .contact-card:hover{
+      border-color: rgba(251,191,36,.35);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 48px rgba(0,0,0,.45);
+    }
+
+    .contact-head{
+      display:flex;
+      gap: .9rem;
+      align-items:center;
+      margin-bottom: 1.1rem;
+    }
+    .contact-card h4{
+      color: var(--primary-gold);
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin: 0;
+    }
+    .contact-card a{
+      display:block;
+      color: var(--text-gray);
+      text-decoration:none;
+      margin: .55rem 0;
+      transition: color .2s ease;
+      word-break: break-word;
+    }
+    .contact-card a:hover{ color: var(--primary-gold); }
+    .contact-card p{ color: var(--text-gray); margin: 0; line-height: 1.7; }
+
+    /* FOOTER */
+    footer{
+      padding: 3rem 5%;
+      background: var(--card-bg-2);
+      border-top: 1px solid rgba(251,191,36,.10);
+      text-align:center;
+      color: var(--text-gray);
+    }
+    .footer-logo{
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--primary-gold);
+      letter-spacing: 2px;
+      margin-bottom: .9rem;
+    }
+    footer p{ margin: .4rem 0; }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .hero-media{ min-height: 340px; order: -1; }
+      .hero-trust{ grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px){
+      nav{ flex-direction: column; gap: 1rem; }
+      .hero{ padding: 4rem 5% 5rem; }
+      .service-card{ padding: 2rem; }
+      .problem-grid, .benefits-grid, .contact-grid{ grid-template-columns: 1fr; }
+    }
+
+    /* Animation on scroll */
+    .reveal{
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.in{
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-blobs"></div>
+  <div class="bg-pattern"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      HC CONSULTING
+      <span>Tu área de RR.HH. externa</span>
+    </div>
+    <a href="#contacto" class="nav-cta">Agendá tu Diagnóstico</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <h1>Transformá tu PYME en una organización profesional, ordenada y rentable</h1>
+        <p>
+          No cargues con el costo y el riesgo de un Gerente de RR.HH. full-time.
+          Te ofrecemos un equipo experto con más de 20 años de trayectoria que implementa soluciones reales,
+          sin teorías innecesarias.
+        </p>
+
+        <a href="#contacto" class="cta-primary">
+          ¡Agendá tu Reunión de Diagnóstico sin Cargo!
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h12"></path>
+            <path d="M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+
+        <div class="hero-trust">
+          <div class="trust-pill">
+            <div class="icon-badge" aria-hidden="true">
+              <!-- Shield -->
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div>
+              <b>Menos riesgo</b>
+              <span>Orden y compliance para dormir tranquilo ante inspecciones y contingencias.</span>
+            </div>
+          </div>
+
+          <div class="trust-pill">
+            <div class="icon-badge" aria-hidden="true">
+              <!-- Trending up -->
+              <svg viewBox="0 0 24 24">
+                <path d="M3 17l6-6 4 4 8-8"></path>
+                <path d="M14 7h7v7"></path>
+              </svg>
+            </div>
+            <div>
+              <b>Quick wins</b>
+              <span>Resultados visibles desde el primer mes con acciones concretas.</span>
+            </div>
+          </div>
+
+          <div class="trust-pill">
+            <div class="icon-badge" aria-hidden="true">
+              <!-- Users -->
+              <svg viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <b>Equipo senior</b>
+              <span>Experiencia real en gestión, liderazgo y relaciones laborales.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISMA IMAGEN (Hero) -->
+      <div class="hero-media reveal">
+        <img
+          src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&fm=jpg&q=80&w=1600"
+          alt="Equipo en reunión de trabajo"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem-section">
+    <div class="section-content">
+      <h2 class="section-title">¿Sentís que el crecimiento de tu empresa te está generando caos?</h2>
+      <p class="section-intro">
+        Lo que funcionaba con 10 personas ya no funciona con 30 o 50.
+        Si te identificás con estas situaciones, tu crecimiento está en riesgo por falta de estructura:
+      </p>
+
+      <div class="problem-grid">
+        <div class="problem-card reveal">
+          <div class="icon-badge" aria-hidden="true">
+            <!-- Settings -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path>
+              <path d="M19.4 15a7.7 7.7 0 0 0 .1-1l2-1.5-2-3.5-2.4.7a8 8 0 0 0-1.7-1L15 6h-6l-.4 2.7a8 8 0 0 0-1.7 1L4.5 9l-2 3.5 2 1.5a7.7 7.7 0 0 0 .1 1l-2 1.5 2 3.5 2.4-.7a8 8 0 0 0 1.7 1L9 22h6l.4-2.7a8 8 0 0 0 1.7-1l2.4.7 2-3.5-2-1.5z"></path>
+            </svg>
+          </div>
+          <p>Tu gestión de personal sigue siendo "casera".</p>
+        </div>
+
+        <div class="problem-card reveal">
+          <div class="icon-badge" aria-hidden="true">
+            <!-- Clock -->
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"></path>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+          </div>
+          <p>Perdés tiempo valioso resolviendo conflictos laborales y temas reactivos.</p>
+        </div>
+
+        <div class="problem-card reveal">
+          <div class="icon-badge" aria-hidden="true">
+            <!-- Git-branch -->
+            <svg viewBox="0 0 24 24">
+              <path d="M6 3v12"></path>
+              <path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
+              <path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
+              <path d="M18 9a9 9 0 0 1-9 9"></path>
+            </svg>
+          </div>
+          <p>No tenés procesos claros: cada quien hace "a su manera".</p>
+        </div>
+
+        <div class="problem-card reveal">
+          <div class="icon-badge" aria-hidden="true">
+            <!-- Bar chart -->
+            <svg viewBox="0 0 24 24">
+              <path d="M3 3v18h18"></path>
+              <path d="M7 16v-6"></path>
+              <path d="M12 16V7"></path>
+              <path d="M17 16v-9"></path>
+            </svg>
+          </div>
+          <p>El ausentismo y la rotación te generan costos ocultos que no sabés medir.</p>
+        </div>
+
+        <div class="problem-card reveal">
+          <div class="icon-badge" aria-hidden="true">
+            <!-- Alert triangle -->
+            <svg viewBox="0 0 24 24">
+              <path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"></path>
+              <path d="M12 9v4"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+          </div>
+          <p>Temés contratar un RR.HH. interno por el costo y la falta de garantías.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section">
+    <div class="section-content">
+      <h2 class="section-title">Nuestros Servicios</h2>
+
+      <div class="service-card featured reveal">
+        <span class="service-badge">DESTACADO</span>
+        <div class="service-header">
+          <div class="service-titlewrap">
+            <h3>Consultoría In-Company: Tu área de RR.HH. externa</h3>
+            <p>Brindamos un servicio de acompañamiento mensualizado para profesionalizar tu gestión.</p>
+          </div>
+        </div>
+
+        <h4>Metodología en 3 Fases:</h4>
+        <ul>
+          <li><strong>Diagnóstico profundo (Mes 1):</strong> Analizamos tu situación actual e identificamos oportunidades de mejora inmediata.</li>
+          <li><strong>Implementación de "Quick Wins" (Meses 2-6):</strong> Ponemos en marcha soluciones concretas que generan resultados visibles desde el primer mes.</li>
+          <li><strong>Consolidación de la autonomía (Mes 6+):</strong> Dejamos procesos instalados y equipos capacitados para que puedas gestionar de forma autónoma.</li>
+        </ul>
+
+        <h4>Modalidad Práctica:</h4>
+        <ul>
+          <li><strong>4 horas semanales presenciales</strong> en tu empresa para trabajo estratégico y operativo.</li>
+          <li><strong>Soporte remoto permanente por WhatsApp</strong> para resolver conflictos en el momento.</li>
+        </ul>
+      </div>
+
+      <div class="service-card featured reveal">
+        <span class="service-badge">DESTACADO</span>
+        <h3>Reclutamiento y Selección: Gente buena, rápido y bien</h3>
+        <p>Nos encargamos de todo el proceso para que solo elijas entre los mejores.</p>
+
+        <h4>¿Qué incluye?</h4>
+        <ul>
+          <li>Publicación en portales, filtrado de CVs y entrevistas dirigidas.</li>
+          <li>Evaluaciones psicotécnicas, de potencial y exámenes médicos preocupacionales incluidos.</li>
+          <li><strong>Beneficio exclusivo:</strong> El abono de consultoría integral ya incluye un proceso de reclutamiento completo por mes.</li>
+        </ul>
+      </div>
+
+      <div class="service-card featured reveal">
+        <span class="service-badge">DESTACADO</span>
+        <h3>Capacitación y Desarrollo: Profesionalizá a tus mandos medios</h3>
+        <p>Hacemos que tu equipo crezca de manera sostenible.</p>
+
+        <h4>Nuestro enfoque:</h4>
+        <ul>
+          <li>Armado de planes de capacitación a medida para todos los equipos de trabajo.</li>
+          <li>Entrenamiento para supervisores en feedback efectivo y gestión de equipos.</li>
+          <li>Definición de organigramas, descripciones de puestos y evaluaciones de desempeño para que todos sepan qué se espera de ellos.</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <h3>Gestión Administrativa y Servicios Complementarios</h3>
+
+        <h4>Compliance Laboral:</h4>
+        <p>Ordenamos legajos y contratos para que duermas tranquilo ante inspecciones del Ministerio de Trabajo o AFIP.</p>
+
+        <h4>Especialidades:</h4>
+        <ul>
+          <li>Soporte en Seguridad e Higiene.</li>
+          <li>Implementación de metodologías 5S y Kaizen.</li>
+          <li>Acompañamiento en certificaciones ISO.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits-section">
+    <div class="section-content">
+      <h2 class="section-title">¿Qué vas a lograr?</h2>
+
+      <div class="benefits-grid">
+        <div class="benefit-card reveal">
+          <div class="benefit-head">
+            <div class="icon-badge" aria-hidden="true">
+              <!-- Shield check -->
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Reducción de Riesgos</h3>
+          </div>
+          <p>Cumplimiento normativo y soporte de expertos con experiencia en conflictos laborales complejos.</p>
+        </div>
+
+        <div class="benefit-card reveal">
+          <div class="benefit-head">
+            <div class="icon-badge" aria-hidden="true">
+              <!-- Wallet -->
+              <svg viewBox="0 0 24 24">
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3"></path>
+                <path d="M21 12H15a2 2 0 0 0 0 4h6"></path>
+                <path d="M17 14h.01"></path>
+              </svg>
+            </div>
+            <h3>Optimización de Costos</h3>
+          </div>
+          <p>Transformamos gastos en inversión. Bajar rotación y ausentismo impacta directo en la rentabilidad.</p>
+        </div>
+
+        <div class="benefit-card reveal">
+          <div class="benefit-head">
+            <div class="icon-badge" aria-hidden="true">
+              <!-- Layers -->
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2l10 6-10 6L2 8l10-6z"></path>
+                <path d="M2 14l10 6 10-6"></path>
+              </svg>
+            </div>
+            <h3>Escalabilidad</h3>
+          </div>
+          <p>Procesos replicables y estructura lista para crecer sin depender totalmente de vos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+<section class="cta-section" id="contacto">
+  <div class="section-content">
+    <h2>No necesitás tener todo resuelto para contactarnos</h2>
+    <p>"Justamente nos contactás para resolverlo juntos"</p>
+
+    <!-- ✅ ANTES: href="#contacto" -->
+    <!-- ✅ AHORA: abre WhatsApp con mensaje -->
+    <a
+      href="https://wa.me/5491121793514?text=Hola%2C%20quisiera%20agendar%20una%20reuni%C3%B3n%20de%20diagn%C3%B3stico%20sin%20cargo%20con%20HC%20Consulting."
+      class="cta-primary"
+      target="_blank"
+      rel="noopener"
+    >
+      Quiero mi Diagnóstico sin Cargo
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h12"></path>
+        <path d="M13 6l6 6-6 6"></path>
+      </svg>
+    </a>
+  </div>
+</section>
+
+  <!-- CONTACT -->
+  <section class="contact-section">
+    <div class="section-content">
+      <h2 class="section-title">Contactá con HC Consulting</h2>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-head">
+            <div class="icon-badge" aria-hidden="true">
+              <!-- Message circle -->
+              <svg viewBox="0 0 24 24">
+                <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+              </svg>
+            </div>
+            <h4>WhatsApp</h4>
+          </div>
+          <a href="https://wa.me/5491121793514?text=Hola%2C%20quisiera%20agendar%20una%20reuni%C3%B3n%20de%20diagn%C3%B3stico%20sin%20cargo%20con%20HC%20Consulting." target="_blank" rel="noopener">15-2179-3514</a>
+          <a href="https://wa.me/5491132193747?text=Hola%2C%20quisiera%20agendar%20una%20reuni%C3%B3n%20de%20diagn%C3%B3stico%20sin%20cargo%20con%20HC%20Consulting." target="_blank" rel="noopener">15-3219-3747</a>
+          <a href="https://wa.me/5491121587463?text=Hola%2C%20quisiera%20agendar%20una%20reuni%C3%B3n%20de%20diagn%C3%B3stico%20sin%20cargo%20con%20HC%20Consulting." target="_blank" rel="noopener">15-2158-7463</a>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="contact-head">
+            <div class="icon-badge" aria-hidden="true">
+              <!-- Mail -->
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h16v16H4z"></path>
+                <path d="M22 6l-10 7L2 6"></path>
+              </svg>
+            </div>
+            <h4>Email</h4>
+          </div>
+          <a href="mailto:hcconsulting@gmail.com?subject=Consulta%20-%20HC%20Consulting">hcconsulting@gmail.com</a>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="contact-head">
+            <div class="icon-badge" aria-hidden="true">
+              <!-- Badge check -->
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2l3 5 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1 3-5z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h4>Especialistas</h4>
+          </div>
+          <p>RR.HH. | Coach Laboral</p>
+          <p style="margin-top:.9rem; color:var(--text-gray); font-size:.95rem; line-height:1.6;">
+          
+          </p>
+        </div>
+      </div>
+
+      <!-- MISMA IMAGEN (Separador final) -->
+      <div class="hero-media reveal" style="max-width:1000px; margin:2.2rem auto 0; min-height:300px;">
+        <img
+          src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&fm=jpg&q=80&w=1800"
+          alt="Trabajo colaborativo y planificación"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">HC CONSULTING</div>
+    <p>Tu área de RR.HH. externa</p>
+    <p style="margin-top: 2rem; font-size: 0.9rem;">© 2026 HC Consulting. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const id = this.getAttribute('href');
+        const target = document.querySelector(id);
+        if(!target) return;
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -80px 0px'});
+
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+  </script>
+</body>
+</html>
